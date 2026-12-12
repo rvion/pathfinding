@@ -1,7 +1,7 @@
 import { defineRepo } from 'rvlib-shipkit/src/repo-config.ts'
 
 export default defineRepo({
-    identity: { colorLight: '#1da56e', colorDark: '#74e7b9' },
+    identity: { colorLight: '#177a62', colorDark: '#45bfa0' },
     name: 'pathfinding',
     visibility: 'public',
     venues: [], // e.g. ['itch', 'steam'], selects which .shipkit/<venue>/ contracts are REQUIRED
