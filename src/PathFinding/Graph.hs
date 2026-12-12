@@ -1,30 +1,37 @@
-{-# LANGUAGE UndecidableInstances #-}
-{-# LANGUAGE TypeFamilies #-}
+-- |
+-- Shortest paths in a weighted graph given as a list of edges.
+--
+-- >>> let g = fromEdges [("a", "b", 4), ("a", "c", 1), ("c", "b", 2)] :: Graph String Int
+-- >>> shortestPath g "a" "b"
+-- Just (3,["a","c","b"])
+module PathFinding.Graph
+  ( Graph
+  , fromEdges
+  , fromUndirectedEdges
+  , neighbors
+  , shortestPath
+  ) where
 
-module PathFinding.Graph where
+import qualified Data.Map.Strict as Map
+import PathFinding (dijkstra)
 
-import Data.Ix
-import PathFinding.Class
-import qualified Data.Map as Map
-import Data.Map (Map)
+-- | A directed graph whose edges carry a cost.
+newtype Graph node cost = Graph (Map.Map node [(node, cost)])
+  deriving (Eq, Show)
 
-type NodeID = Int
-data Graph distanceUnit = Grid
-    { _nodes :: Map NodeID [(NodeID, distanceUnit)]
-    }
+-- | Builds a directed graph from @(from, to, cost)@ edges.
+fromEdges :: Ord node => [(node, node, cost)] -> Graph node cost
+fromEdges es = Graph (Map.fromListWith (flip (++)) [(a, [(b, c)]) | (a, b, c) <- es])
 
-instance PathFinding (Graph u) where
-    type Pos      (Graph u) = NodeID
-    type Queue    (Graph u) = [(NodeID, u)]
-    type Neighbor (Graph u) = (NodeID, u)
+-- | Builds a graph where each edge goes both ways.
+fromUndirectedEdges :: Ord node => [(node, node, cost)] -> Graph node cost
+fromUndirectedEdges es = fromEdges (es ++ [(b, a, c) | (a, b, c) <- es])
 
-    locate _ p = undefined
-    {-
-    neighbors Grid{..} p = _neighbor _carte p
+-- | The nodes an edge leads to from a node, each with the edge's cost.
+neighbors :: Ord node => Graph node cost -> node -> [(node, cost)]
+neighbors (Graph m) n = Map.findWithDefault [] n m
 
-    mkqueue _ positions = positions
-    enqueue _ l q = l ++ q
-    dequeue _ q = case q of
-        [] -> Nothing
-        (a:as) -> Just (a, as)
-    -}
+-- | The cheapest path and its cost, or 'Nothing' when the goal cannot be
+-- reached. Costs must not be negative.
+shortestPath :: (Ord node, Ord cost, Num cost) => Graph node cost -> node -> node -> Maybe (cost, [node])
+shortestPath g = dijkstra (neighbors g)
