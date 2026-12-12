@@ -3,6 +3,7 @@ import { defineRepo } from 'rvlib-shipkit/src/repo-config.ts'
 export default defineRepo({
     identity: { colorLight: '#1da56e', colorDark: '#74e7b9' },
     name: 'pathfinding',
+    visibility: 'public',
     venues: [], // e.g. ['itch', 'steam'], selects which .shipkit/<venue>/ contracts are REQUIRED
     speaksAs: 'rvion', // the identity that speaks for this repo (sk identities), required here (SK038)
     off: {

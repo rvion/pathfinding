@@ -35,3 +35,7 @@ CLAUDE.local.md
 !.comfy-ts/drafts/
 *.loras.local.txt
 # <<< shipkit gitignore policy
+
+# shipkit wiring local to each machine: the hooks and the agent settings name its own paths
+.shipkit/hooks/
+.claude/settings.json
