@@ -1,0 +1,4 @@
+#!/bin/sh
+git log -1 --format=%B | grep -qiE '^(Fixes|Declines)-reflection:' || exit 0
+command -v bun >/dev/null 2>&1 || PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+exec bun /Users/loco/dev/corvion/packages/rvlib-shipkit/src/cli.ts hooks post-commit

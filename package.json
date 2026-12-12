@@ -1,0 +1,9 @@
+{
+    "name": "pathfinding",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "hub": "bun --watch node_modules/rvlib-shipkit/src/cli.ts serve"
+    }
+}

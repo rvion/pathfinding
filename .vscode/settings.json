@@ -1,0 +1,10 @@
+{
+   // shipkit's generated folders: never watched (SK039)
+   "files.watcherExclude": {
+      "**/.shipkit/cache/**": true,
+      "**/.shipkit/tmp/**": true,
+      "**/.shipkit/review/**": true,
+      "**/trailer/**/out/**": true,
+      "**/.claude/worktrees/**": true
+   }
+}

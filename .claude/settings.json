@@ -1,0 +1,155 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Bash(bun test)",
+      "Bash(bunx vitest)",
+      "Bash(bunx vitest *)",
+      "Bash(npx vitest)",
+      "Bash(npx vitest *)",
+      "Bash(vitest)",
+      "Bash(vitest *)",
+      "Bash(npx jest)",
+      "Bash(npx jest *)",
+      "Bash(jest)",
+      "Bash(jest *)",
+      "Bash(bunx tsc)",
+      "Bash(bunx tsc *)",
+      "Bash(npx tsc)",
+      "Bash(npx tsc *)",
+      "Bash(tsc)",
+      "Bash(tsc *)",
+      "Bash(git stash)",
+      "Bash(git stash -*)",
+      "Bash(git stash push*)",
+      "Bash(git stash pop*)",
+      "Bash(git stash apply*)",
+      "Bash(git stash drop*)",
+      "Bash(git stash clear*)",
+      "Bash(git stash save*)",
+      "Bash(git stash store*)",
+      "Bash(git stash create*)",
+      "Bash(git stash branch*)"
+    ],
+    "allow": [
+      "Bash(sk ci *)",
+      "Bash(sk status *)",
+      "Bash(sk check *)",
+      "Bash(sk checks *)",
+      "Bash(sk hooks list *)",
+      "Bash(sk wiki lint *)",
+      "Bash(sk thread)",
+      "Bash(sk thread ls *)",
+      "Bash(sk thread context *)",
+      "Bash(sk thread reply *)",
+      "Bash(sk thread update *)",
+      "Bash(sk thread fixed *)",
+      "Bash(sk thread working *)",
+      "Bash(sk thread seen *)",
+      "Bash(sk thread show *)",
+      "Bash(sk thread inbox *)",
+      "Bash(sk thread watch *)",
+      "Bash(sk thread take *)",
+      "Bash(sk thread withdraw *)",
+      "Bash(sk thread kinds *)",
+      "Bash(sk thread tag *)",
+      "Bash(sk thread rename *)",
+      "Bash(sk thread close *)",
+      "Bash(sk thread ask-allow *)",
+      "Bash(sk thread unshare *)",
+      "Bash(sk advisors)",
+      "Bash(sk asks)",
+      "Bash(sk ask *)",
+      "Bash(sk new *)",
+      "Bash(sk needs *)",
+      "Bash(sk lanes *)",
+      "Bash(sk capacity *)",
+      "Bash(sk time)",
+      "Bash(sk when *)",
+      "Bash(sk urls)",
+      "Bash(sk shot *)",
+      "Bash(sk secret)",
+      "Bash(sk secret list *)",
+      "Bash(sk secret tail *)",
+      "Bash(sk commands *)",
+      "Bash(sk tmp)",
+      "Bash(sk drive)",
+      "Bash(sk drive ls *)",
+      "Bash(sk drive get *)",
+      "Bash(sk reflect *)",
+      "Bash(sk session)",
+      "Bash(sk session default)",
+      "Bash(sk gp)",
+      "Bash(sk global-processes)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun \"/Users/loco/dev/corvion/packages/rvlib-shipkit/src/hooks/one-way-in-guard.ts\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bun \"/Users/loco/dev/corvion/packages/rvlib-shipkit/src/hooks/one-way-in-guard.ts\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sk thread inbox --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sk thread inbox --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sk thread inbox --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sk thread inbox --hook",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

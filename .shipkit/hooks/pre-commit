@@ -1,0 +1,7 @@
+#!/bin/sh
+command -v bun >/dev/null 2>&1 || PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+if [ -f /Users/loco/dev/corvion/packages/rvlib-shipkit/src/hooks/git-hook.ts ]; then
+    { git diff --cached --no-renames --raw -p -z -U0 --no-abbrev --no-color --no-ext-diff --no-textconv --no-relative --src-prefix=a/ --dst-prefix=b/ && printf ':shipkit-staged-end\n'; } | bun /Users/loco/dev/corvion/packages/rvlib-shipkit/src/hooks/git-hook.ts pre-commit --staged-stdin
+    exit $?
+fi
+exec bun /Users/loco/dev/corvion/packages/rvlib-shipkit/src/cli.ts hooks pre-commit
