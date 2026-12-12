@@ -1,4 +1,0 @@
-#!/bin/sh
-command -v bun >/dev/null 2>&1 || PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-[ -f /Users/loco/dev/corvion/packages/rvlib-shipkit/src/hooks/git-hook.ts ] && exec bun /Users/loco/dev/corvion/packages/rvlib-shipkit/src/hooks/git-hook.ts commit-msg "$1"
-exec bun /Users/loco/dev/corvion/packages/rvlib-shipkit/src/cli.ts hooks commit-msg "$1"
